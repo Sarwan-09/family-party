@@ -25,5 +25,7 @@ const fill = {
 
 mkdirSync('public', { recursive: true });
 for (const f of readdirSync('web')) writeFileSync('public/' + f, readFileSync('web/' + f, 'utf8').replace(/__([A-Z]+)__/g, (_, k) => fill[k]));
+const phone = readFileSync('public/index.html', 'utf8').replace('<script src="/common.js"></script>', () => '<script>\n' + readFileSync('public/common.js', 'utf8').trimEnd() + '\n</script>');
+writeFileSync('public/index.html', phone);
 copyFileSync('node_modules/qrcode-generator/dist/qrcode.js', 'public/qr.js');
 console.log(`Ready for ${year} in ${place}: ${new Date(midnight).toISOString()}`);

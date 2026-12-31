@@ -15,13 +15,13 @@ function left(ms) {
   return (h ? h + ':' + pad(Math.floor(s / 60) % 60) : Math.floor(s / 60)) + ':' + pad(s % 60);
 }
 function link(query, on) {
-  let ws, tries = 0, wait = 400, heard = 0, out = null;
+  let opened = 0, fails = 0, ws, tries = 0, wait = 400, heard = 0, out = null;
   const beat = () => ws?.readyState === 1 && ws.send(JSON.stringify({ t: 'hb', c: Date.now() }));
   function open() {
     ws = new WebSocket(location.origin.replace(/^http/, 'ws') + '/api/ws?' + query + '&n=' + tries);
     const me = ws;
     heard = Date.now();
-    ws.onopen = () => { wait = 400; beat(); setTimeout(beat, 700); if (out) ws.send(out); on.up?.(true); };
+    ws.onopen = () => { opened = 1; sessionStorage.removeItem('again'); wait = 400; beat(); setTimeout(beat, 700); if (out) ws.send(out); on.up?.(true); };
     ws.onmessage = e => {
       heard = Date.now();
       let d; try { d = JSON.parse(e.data); } catch { return; }
@@ -35,6 +35,7 @@ function link(query, on) {
       if (e.code === 4002) { tries++; setTimeout(open, 100 + Math.random() * 250); return; }
       on.up?.(false, e.code);
       if (e.code === 4001 || on.stopped) return;
+      if (!opened && ++fails === 4) again();
       setTimeout(open, wait); wait = Math.min(wait * 1.7, 6000);
     };
   }

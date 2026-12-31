@@ -76,7 +76,7 @@ nav button{flex:1;background:none}nav [aria-pressed=true]{background:var(--blush
 </div></main>
 <nav id="nav" hidden><button data-tab="play" aria-pressed="true">Play</button><button data-tab="photos">Photos</button><button data-tab="remote" id="rtab" hidden>Remote</button></nav>
 <div id="ten" hidden></div>
-<script src="/common.js"></script>
+<script>function again(){const n=+sessionStorage.getItem('again')||0;if(n<5){sessionStorage.setItem('again',n+1);setTimeout(()=>location.reload(),1500)}}</script><script src="/common.js"></script>
 <script>
 {
 const url=new URLSearchParams(location.search);

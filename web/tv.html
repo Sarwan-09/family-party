@@ -134,7 +134,7 @@ button.go,[aria-pressed=true]{background:var(--coral);color:var(--ink);font-weig
   <h2>Photos</h2><div id="thumbs"></div>
 </div>
 <div id="gate" hidden><h1 style="font:400 44px var(--show);margin:0">This is the TV screen</h1><p id="gmsg">Is this your party? Type the party password. If you want to play, scan the QR code on the TV.</p><form id="gform"><input id="gkey" type="password" aria-label="Party password" placeholder="Party password" autocomplete="current-password" required><button>Open the TV</button></form></div>
-<script src="/qr.js"></script><script src="/common.js"></script><script src="/words.js"></script><script src="/words2.js"></script>
+<script>function again(){const n=+sessionStorage.getItem('again')||0;if(n<5){sessionStorage.setItem('again',n+1);setTimeout(()=>location.reload(),1500)}}</script><script src="/qr.js" onerror="again()"></script><script src="/common.js" onerror="again()"></script><script src="/words.js" onerror="again()"></script><script src="/words2.js" onerror="again()"></script>
 <script>
 {
 const url=new URLSearchParams(location.search),fix=url.get('show');
