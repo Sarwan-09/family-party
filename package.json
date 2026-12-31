@@ -1,0 +1,17 @@
+{
+  "name": "family-party",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "3.0.1",
+    "@vercel/functions": "4.0.10",
+    "qrcode-generator": "2.0.4",
+    "ws": "^8.18.0"
+  },
+  "license": "MIT",
+  "version": "1.0.0",
+  "description": "A free New Year party for the family TV: countdown, photo show and phone games."
+}

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6e1030">
+<title>Family New Year party</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&family=Vazirmatn:wght@500;900&display=swap">
+<style>
+:root{--cherry:#6e1030;--deep:#4a0a22;--blush:#ffe3d6;--coral:#f4573c;--ink:#35061a;--show:"Lilita One",Vazirmatn,sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overscroll-behavior:none}
+body{background:var(--cherry);color:var(--blush);font:17px/1.45 Rubik,Vazirmatn,system-ui,sans-serif;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);touch-action:manipulation}
+h1,h2,p{margin:0}h1,h2,.big{font-family:var(--show);font-weight:400;line-height:1.08;text-wrap:balance}
+h1{font-size:38px}h2{font-size:30px}
+button,input,.pick{font:inherit;color:inherit;border:0;border-radius:14px;min-height:52px;padding:12px 18px}
+button,.pick{background:var(--ink);color:var(--blush);font-weight:700;cursor:pointer;display:grid;place-items:center;text-align:center}
+button:disabled{opacity:.45}.go{background:var(--coral);color:var(--ink)}
+input{background:#fff;color:var(--ink);width:100%}
+:focus-visible{outline:3px solid #9fdcf2;outline-offset:2px}
+[hidden]{display:none!important}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;background:var(--deep);gap:10px}
+header b{font-family:var(--show);font-weight:400;font-size:22px;font-variant-numeric:tabular-nums}
+#net{background:var(--coral);color:var(--ink);text-align:center;font-weight:500;padding:6px}
+main{flex:1;overflow:auto;display:flex;flex-direction:column;padding:18px}
+.mid{margin:auto;width:100%;max-width:460px;display:grid;gap:16px;text-align:center}
+.mid form{display:grid;gap:12px;text-align:left}
+label{font-weight:500;display:grid;gap:5px;text-align:left}
+nav{display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--deep)}
+nav button{flex:1;background:none}nav [aria-pressed=true]{background:var(--blush);color:var(--ink)}
+.four{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;grid-auto-rows:1fr;margin-top:14px}
+.four button{color:#fff;font-size:20px;gap:8px;align-content:center;padding:12px;overflow-wrap:anywhere}
+.four svg{width:34px;height:34px}
+.names{display:grid;gap:10px;margin-top:14px;grid-template-columns:1fr 1fr}
+.names button{background:var(--c);color:var(--ink);font-size:19px;overflow-wrap:anywhere}
+.tap{flex:1;font:400 64px var(--show);background:var(--coral);color:var(--ink);border-radius:32px;margin-top:14px;user-select:none;-webkit-user-select:none;touch-action:none}
+.tap:active{background:#ff8a70}
+.pts{font:400 70px/1 var(--show)}
+.shot{width:100%;max-height:42vh;object-fit:contain;border:8px solid #fff;border-bottom-width:26px;background:#fff}
+.pick{position:relative}.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mine{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:start}.mine img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:3px solid #fff}.mine button{width:100%;min-height:44px;padding:8px 4px;margin-top:6px;font-size:15px}.mine .sure{background:var(--coral);color:var(--ink)}
+.names.one{grid-template-columns:1fr}.names.one button{background:var(--blush);text-align:start;justify-items:start}
+.secret{background:var(--deep);border-radius:20px;padding:22px 14px;display:grid;gap:8px}.secret p{font-size:20px}
+.see{width:100%;max-height:30vh;object-fit:contain}
+#pad{width:min(100%,50vh);aspect-ratio:1;background:#fff;border-radius:14px;touch-action:none;display:block;margin:0 auto}
+.pens{display:flex;gap:8px;justify-content:center}.pens button{flex:1;max-width:58px;min-height:48px;padding:0;background:var(--c);border:4px solid var(--deep)}.pens [aria-pressed=true]{background:var(--c);border-color:#fff}
+.table{background:var(--deep);border-radius:14px;padding:12px 16px;display:grid;gap:6px;text-align:start}.table div{display:flex;justify-content:space-between;gap:12px}.table .me{color:#ffd166;font-weight:700}
+#ten{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;text-align:center;background:var(--coral);color:var(--ink);font:400 60vw/1 var(--show);padding:20px}
+#ten.done{background:var(--deep);color:var(--blush);font-size:26vw}#ten small{font-size:30px}
+</style>
+</head>
+<body>
+<header><span id="me">Family party</span><b id="clock"></b></header>
+<div id="net" role="status" hidden>Reconnecting…</div>
+<main id="play"></main>
+<main id="photos" hidden><div class="mid">
+  <h2>Put it on the TV</h2>
+  <p id="pmsg" role="status">Pick a photo and it shows up on the big screen.</p>
+  <label class="pick go" id="picker">Choose photos<input type="file" id="files" accept="image/*" multiple></label>
+  <form id="pform" hidden>
+    <img class="shot" id="shot" alt="Your photo">
+    <label>Who is in it?<input id="who" maxlength="30" dir="auto" placeholder="Optional, for a personal joke" autocomplete="off"></label>
+    <label>Your own caption<input id="cap" maxlength="110" dir="auto" placeholder="Leave empty and we write one" autocomplete="off"></label>
+    <div class="grid"><button type="button" id="skip">Cancel</button><button class="go" id="sendp">Send to the TV</button></div>
+  </form>
+  <h2 id="mineh" hidden>Photos you sent</h2>
+  <div class="mine" id="mine"></div>
+</div></main>
+<main id="remote" hidden><div class="mid">
+  <h2>TV remote</h2>
+  <div class="grid"><button data-op="mode" data-arg="games">Games</button><button data-op="mode" data-arg="photos">Photos and countdown</button><button data-op="mode" data-arg="clock">Only the countdown</button><button data-op="mode" data-arg="lead">Leaderboard</button><button data-op="skip" style="grid-column:1/-1">Skip ahead</button></div>
+  <h2>Start a game</h2>
+  <div class="grid" id="rgames"></div>
+  <button data-op="stop">Stop the game</button>
+</div></main>
+<nav id="nav" hidden><button data-tab="play" aria-pressed="true">Play</button><button data-tab="photos">Photos</button><button data-tab="remote" id="rtab" hidden>Remote</button></nav>
+<div id="ten" hidden></div>
+<script src="/common.js"></script>
+<script>
+{
+const url=new URLSearchParams(location.search);
+const J=url.get('j')||box.get('join')||'';
+if(url.get('j'))box.set('join',J);
+if(url.get('rk'))box.set('rk',url.get('rk'));
+const rk=box.get('rk');
+let me=box.get('me')||{id:Math.random().toString(36).slice(2,10)+Date.now().toString(36),n:'',ph:[]};
+box.set('me',me);
+let S=null,key='',ans=null,cmd=null,taps=0,tab='play',t0=0,boot=0,sentAt=0,refused=false;
+const GAMES=[['mix','Party mix'],['quiz','Quiz'],['likely','Most likely to'],['tap','Tap race'],['stop','Stop at ten'],['number','Guess the number'],['imp','Imposter'],['draw','Draw it'],['cap','Caption battle']];
+$('rgames').innerHTML=GAMES.map(([k,n])=>`<button class="go" data-op="start" data-arg="${k}">${n}</button>`).join('');
+
+const net=link('j='+encodeURIComponent(J),{
+  s(d){S=d.s;if(S.v>2&&sessionStorage.v!=S.v){sessionStorage.v=S.v;location.reload()}if(S.boot!==boot){boot=S.boot;push()}clearTimeout(begin.t);if(S.g?.ph==='intro')begin.t=setTimeout(begin,Math.max(0,S.g.at-now()));draw()},
+  up(ok,code){refused=code===4001;$('net').hidden=ok||refused;if(refused){key='';draw()}}});
+const begin=()=>{if(S?.g?.ph==='intro'){S.g.ph='play';draw()}};
+const any=(...a)=>a[Math.random()*a.length|0];
+function push(){if(!me.n)return;sentAt=Date.now();net.send({t:'c',id:me.id,n:me.n,ph:me.ph.slice(-40).map(({u,ts,w,l})=>({u,ts,w,l})),rm:me.rm,a:ans,cmd,rk},true)}
+
+function show(t){
+  tab=t;for(const x of['play','photos','remote'])$(x).hidden=x!==t;
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t))}
+$('nav').onclick=e=>e.target.dataset.tab&&show(e.target.dataset.tab);
+
+const wins=n=>n+(n===1?' win':' wins');
+const ranks=()=>Object.entries(S.pl).map(([id,p])=>({id,n:p.n,w:p.w||0,t:p.t||0})).filter(x=>x.w||x.t).sort((a,b)=>b.w-a.w||b.t-a.t);
+function table(){
+  const r=ranks(),i=r.findIndex(x=>x.id===me.id),l=r.slice(0,5);if(!r.length)return'';if(i>4)l.push(r[i]);
+  return`<div class="table"><b>Leaderboard</b>${l.map(x=>`<div class="${x.id===me.id?'me':''}"><span dir="auto">${r.indexOf(x)+1}. ${esc(x.n)}</span><span>${wins(x.w)}</span></div>`).join('')}</div>`}
+const INK=['#1c1c1c','#d62839','#1f7fb8','#2b8a57','#f2a900'];
+let gn=0,pic={r:'',all:[]},pen=0,unsent=false;
+const names=(l,f)=>`<div class="names">${l.filter(i=>S.pl[i]&&i!==me.id).map(f).join('')}</div>`;
+const FUN={
+  imp(g,mine,k){
+    if(g.st==='vote')return mine?[k+'x',page('<h1>Vote locked</h1><p>Act normal.</p>')]:[k,`<h2>Who is the imposter?</h2>${names(g.who,i=>`<button data-v="${esc(i)}" style="--c:${HUES[S.pl[i].c]}">${esc(S.pl[i].n)}</button>`)}`];
+    if(!g.who.includes(me.id))return[k,page('<h1>Listen closely</h1><p>You joined in the middle, so no word for you. You can still vote in a moment.</p>')];
+    const bad=g.imp===me.id;
+    return[k+(mine?'x':''),page(`<p>Hide your screen</p><div class="secret"><h1>${bad?'You are the imposter':esc(g.word)}</h1><p dir="auto">${bad?'It is about: '+esc(g.q):esc(g.ku)}</p></div><p>${bad?'You do not know the word. Listen, then fake a clue.':'Say one clue out loud. Not too easy, because the imposter is listening.'}</p>${mine?'<p>Waiting for the others.</p>':'<button class="go" id="told">I said my clue</button>'}`)]},
+  draw(g,mine,k){
+    if(g.artist===me.id)return[k,page(`<h2>Draw: ${esc(g.word)}${g.ku?` <span dir="rtl">(${esc(g.ku)})</span>`:''}</h2><canvas id="pad"></canvas><div class="pens">${INK.map((c,i)=>`<button data-pen="${i}" aria-pressed="${i===pen}" aria-label="Colour ${i+1}" style="--c:${c}"></button>`).join('')}</div><div class="grid"><button id="undo">Undo</button><button id="clean">Start again</button></div>`)];
+    if(g.right.includes(me.id))return[k+'x',page('<h1>You got it!</h1><p>Do not tell anyone. Enjoy being clever.</p>')];
+    return[k,page(`<h2 dir="auto">What is ${esc(S.pl[g.artist]?.n)} drawing?</h2><form id="ff"><label>Your guess<input id="ft" dir="auto" maxlength="24" autocomplete="off" autocapitalize="off"></label><button class="go">Guess</button></form><p id="gm" role="status">Guess as many times as you like.</p>`)]},
+  cap(g,mine,k){
+    if(g.st==='vote')return mine?[k+'x',page('<h1>Vote locked</h1><p>Look at the TV.</p>')]:[k,`<h2>Vote for the funniest</h2><div class="names one">${g.caps.map((x,i)=>x.id===me.id?'':`<button data-v="${i}" dir="auto">${esc(x.t)}</button>`).join('')}</div>`];
+    return mine?[k+'x',page('<h1>Caption sent</h1><p>Now laugh at it, so the others vote for it.</p>')]:[k,page(`<img class="see" src="${esc(g.photo)}" alt="Family photo"><form id="cf"><label>Your caption<input id="ct" dir="auto" maxlength="80" autocomplete="off"></label><button class="go">Send it</button></form>`)]}};
+function note(){const g=S?.g,m=$('gm');if(m&&g?.tried&&gn&&g.tried[me.id]===gn&&m._n!==gn){m._n=gn;m.textContent=any('Nope. Try again.','Not that one.','Cute guess, but no.','Colder than January.')}}
+function wire(){
+  if($('told'))$('told').onclick=()=>answer(1);
+  if($('cf'))$('cf').onsubmit=e=>{e.preventDefault();const t=$('ct').value.trim();if(t)answer(t)};
+  if($('ff'))$('ff').onsubmit=e=>{e.preventDefault();const t=$('ft').value.trim();if(!t||S.g?.ph!=='play')return;ans={r:S.g.id,v:t,n:gn=Math.max(gn,S.g.tried?.[me.id]||0)+1,ms:Math.round(now()-S.g.at)};$('ft').value='';$('gm').textContent='Checking.';push()};
+  if($('pad'))easel()}
+function easel(){
+  const c=$('pad'),x=c.getContext('2d'),w=c.width=c.height=Math.round(c.clientWidth*Math.min(3,devicePixelRatio)),id=S.g.id;
+  if(pic.r!==id)pic={r:id,all:[]};
+  let cur=null,sent=0,wait=0;
+  const size=()=>pic.all.reduce((n,s)=>n+s.length,0),seg=(s,i)=>{x.strokeStyle=INK[s[0]];x.lineCap=x.lineJoin='round';x.lineWidth=w*.014;x.beginPath();x.moveTo(s[Math.max(1,i-2)]*w/1000,s[Math.max(2,i-1)]*w/1000);x.lineTo(s[i]*w/1000+.1,s[i+1]*w/1000);x.stroke()};
+  const all=()=>{x.clearRect(0,0,w,w);for(const s of pic.all)for(let i=1;i+1<s.length;i+=2)seg(s,i)};
+  const flush=()=>{clearTimeout(wait);wait=0;if(cur&&cur.length-1>sent){net.send({t:'d',id:me.id,r:id,i:pic.all.length-1,c:cur[0],from:sent,p:cur.slice(1+sent)});sent=cur.length-1;unsent=true}};
+  const at=e=>{const b=c.getBoundingClientRect();return[(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height].map(v=>Math.round(Math.min(1,Math.max(0,v))*1000))};
+  const add=(p)=>{cur.push(...p);seg(cur,cur.length-2);if(!wait)wait=setTimeout(flush,70)};
+  c.onpointerdown=e=>{e.preventDefault();if(cur||S.g?.id!==id||size()>7600)return;try{c.setPointerCapture(e.pointerId)}catch{}cur=[pen];sent=0;pic.all.push(cur);add(at(e))};
+  c.onpointermove=e=>{if(!cur)return;const p=at(e),n=cur.length;if(Math.hypot(p[0]-cur[n-2],p[1]-cur[n-1])>5&&size()<8000)add(p)};
+  c.onpointerup=c.onpointercancel=()=>{flush();cur=null};
+  const redo=()=>{cur=null;all();unsent=true;full()};
+  $('undo').onclick=()=>{pic.all.pop();redo()};$('clean').onclick=()=>{pic.all=[];redo()};
+  document.querySelectorAll('[data-pen]').forEach(b=>b.onclick=()=>{pen=+b.dataset.pen;document.querySelectorAll('[data-pen]').forEach(y=>y.setAttribute('aria-pressed',y===b))});
+  all();unsent=true}
+function full(){if(unsent&&S?.g?.id===pic.r&&S.g.ph==='play'){unsent=false;net.send({t:'d',id:me.id,r:pic.r,all:pic.all})}}
+setInterval(full,1500);
+
+const page=h=>`<div class="mid">${h}</div>`;
+function answer(v,ms){ans={r:S.g.id,v,ms:Math.round(ms??now()-S.g.at)};push();key='';draw()}
+function draw(){
+  const p=$('play');
+  $('nav').hidden=!me.n||refused;$('rtab').hidden=!rk;$('me').textContent=me.n||'Family party';
+  let k,h='';
+  if(refused||!J){k='bad';h=page('<h1>Scan the TV</h1><p>Point your camera at the QR code on the big screen to join the party.</p><p><a href="/tv" style="color:inherit">This is the TV</a></p>')}
+  else if(!me.n){k='name';h=page('<h1>Join the family party</h1><form id="nf"><label>Your name<input id="name" maxlength="14" dir="auto" autocomplete="off" required></label><button class="go">I am in</button></form>')}
+  else if(!S){k='load';h=page('<h2>Finding the TV…</h2><p>Make sure the party page is open on the big screen.</p>')}
+  else{
+    const g=S.g,mine=ans&&g&&ans.r===g.id,my=S.pl[me.id];
+    if(!g||g.ph==='end'){
+      const r=g?.res?.top?.findIndex(x=>x.id===me.id);
+      k='idle'+(g?.id||'')+S.mode+(my?.s||0)+JSON.stringify(ranks().slice(0,5));
+      h=g?page(`<h1>${r===0?'You won. Obviously.':r>0&&r<3?'On the podium!':'What a game'}</h1><div class="pts">${my?.s||0}</div><p>points${r>=0?', place '+(r+1):''}. Watch the TV for the next one.</p>${table()}`)
+        :page(`<h1>You are in, ${esc(me.n)}</h1><p>${S.mode==='games'?'Look at the TV. The next game starts there.':'Games start from the TV. Meanwhile, send a photo.'}</p><button class="go" id="toph">Send a photo</button><button id="ren">Change my name</button>${table()}`)}
+    else if(g.ph==='intro'){k='in'+g.id;h=page(`<h1>${esc(g.title)}</h1><p>${esc(g.how)}</p>`)}
+    else if(g.ph==='play'){
+      k='pl'+g.id+(mine&&g.kind!=='tap'?'x':'');
+      if(FUN[g.kind])[k,h]=FUN[g.kind](g,mine,'pl'+g.id);
+      else if(mine&&g.kind!=='tap')h=page(`<h1>Locked in</h1><p>${g.kind==='stop'?'You stopped at '+(ans.v/1000).toFixed(2)+' seconds. Bold.':'Now look confident.'}</p>`);
+      else if(g.kind==='quiz')h=`<h2 dir="auto">${esc(g.q)}</h2><div class="four">${g.opts.map((o,i)=>`<button data-v="${i}" style="background:${TILES[i]}">${shape(i)}<span dir="auto">${esc(o)}</span></button>`).join('')}</div>`;
+      else if(g.kind==='likely')h=`<h2>Who is most likely to ${esc(g.q)}?</h2><div class="names">${g.who.map(i=>S.pl[i]&&`<button data-v="${esc(i)}" style="--c:${HUES[S.pl[i].c]}">${esc(S.pl[i].n)}</button>`).filter(Boolean).join('')}</div>`;
+      else if(g.kind==='tap')h=`<h2>Tap like your dessert depends on it</h2><button class="tap" id="tap">${taps}</button>`;
+      else if(g.kind==='stop')h=`<h2>Stop at exactly 10.00 seconds</h2><button class="tap" id="halt">Stop</button>`;
+      else h=page(`<h2>${esc(g.q)}</h2><form id="gf"><label>Your guess<input id="guess" type="text" inputmode="numeric" autocomplete="off" maxlength="9"></label><button class="go">Lock it in</button></form>`)}
+    else{
+      const got=g.res.pts[me.id];k='re'+g.id+g.ph;
+      h=g.ph==='board'?page(`<h1>Scoreboard</h1><div class="pts">${my?.s||0}</div><p>your points so far</p>`)
+        :page(`<h1>${got==null?any('Too slow','Hello? Anybody there?','The clock won this one'):got>=700?any('Look at you go','Smart and good-looking','Somebody is showing off','Save some points for the others'):got>0?any('Not bad at all','We will take it','Points are points'):any('Nope, but you looked good','Wrong, but with confidence','Beautiful try. Zero points','We still love you')}</h1><div class="pts">+${got||0}</div>`)}
+  }
+  if(k===key){note();return}
+  const fresh=S?.g?.id!==draw.g;
+  if(fresh){draw.g=S?.g?.id;taps=0;if(S?.g&&$('pform').hidden&&tab==='photos')show('play');if(navigator.vibrate&&S?.g)try{navigator.vibrate(60)}catch{}}
+  key=k;p.innerHTML=h;
+  if($('name'))$('name').value=me.old||'';
+  const bind=(id,ev,f)=>$(id)&&$(id).addEventListener(ev,f);
+  bind('nf','submit',e=>{e.preventDefault();const n=$('name').value.trim();if(!n)return;me.n=n;box.set('me',me);push();key='';draw()});
+  bind('toph','click',()=>show('photos'));
+  bind('ren','click',()=>{me.old=me.n;me.n='';key='';draw()});
+  wire();
+  bind('gf','submit',e=>{e.preventDefault();const s=$('guess').value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/[^\d]/g,'');if(s)answer(+s)});
+  bind('halt','pointerdown',()=>answer(Math.round(now()-S.g.at),0));
+  bind('halt','click',e=>{if(!e.detail)answer(Math.round(now()-S.g.at),0)});
+  bind('tap','pointerdown',e=>{e.preventDefault();if(S.g?.ph!=='play')return;taps++;$('tap').textContent=taps;
+    if(Date.now()-t0>280)count();else{clearTimeout(count.t);count.t=setTimeout(count,290)}})}
+function count(){if(!S?.g||S.g.kind!=='tap')return;t0=Date.now();ans={r:S.g.id,v:taps,ms:0};push()}
+$('play').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b&&S?.g?.ph==='play')answer(['quiz','cap'].includes(S.g.kind)?+b.dataset.v:b.dataset.v)});
+$('remote').addEventListener('click',e=>{const b=e.target.closest('[data-op]');if(!b)return;cmd={i:Date.now(),op:b.dataset.op,arg:b.dataset.arg};push();b.animate?.([{opacity:.3},{opacity:1}],300)});
+
+let queue=[],blob=null;
+async function shrink(f){
+  let s;try{s=await createImageBitmap(f,{imageOrientation:'from-image'})}catch{s=new Image();s.src=URL.createObjectURL(f);await s.decode()}
+  const k=Math.min(1,1500/Math.max(s.width,s.height)),c=document.createElement('canvas');
+  c.width=Math.round(s.width*k);c.height=Math.round(s.height*k);c.getContext('2d').drawImage(s,0,0,c.width,c.height);
+  return new Promise((y,n)=>c.toBlob(b=>b?y(b):n(new Error('x')),'image/jpeg',.8))}
+const say=t=>$('pmsg').textContent=t;
+async function next(){
+  const f=queue.shift();$('pform').hidden=true;$('picker').hidden=!!f;if(!f)return;blob=null;say('Getting your photo ready.');
+  try{blob=await shrink(f)}catch{say('Your phone could not open that one. Try a screenshot of it.');return next()}
+  $('shot').src=URL.createObjectURL(blob);$('who').value=$('cap').value='';$('pform').hidden=false;say(queue.length?queue.length+' more after this one.':'Looking good.')}
+$('files').onchange=e=>{queue=[...e.target.files];e.target.value='';next()};
+$('skip').onclick=()=>{queue=[];next();say('No photo sent.')};
+$('pform').onsubmit=async e=>{
+  e.preventDefault();const b=$('sendp');b.disabled=true;b.textContent='Sending…';
+  try{
+    const r=await fetch('/api/photo?'+new URLSearchParams({j:J,by:me.n}),{method:'POST',body:blob,headers:{'content-type':'image/jpeg'}}),d=await r.json();
+    if(!r.ok)throw new Error(d.error);
+    me.ph.push({u:d.url,ts:d.ts,k:d.key,w:$('who').value.trim(),l:$('cap').value.trim()});box.set('me',me);push();mine();
+    await next();if($('pform').hidden)say('Sent. Look at the TV!')
+  }catch(x){say(/QR|big|photo/.test(x.message)?x.message:'It did not send. Check your internet and try again.')}
+  b.disabled=false;b.textContent='Send to the TV'};
+const mine=()=>{
+  $('mineh').hidden=!me.ph.length;
+  $('mine').innerHTML=[...me.ph].reverse().map(p=>`<div><img src="${esc(p.u)}" alt="Photo you sent" loading="lazy">${p.k?`<button data-rm="${esc(p.u)}">Remove</button>`:''}</div>`).join('');
+  $('mine').querySelectorAll('img').forEach(i=>i.onerror=()=>i.parentNode.hidden=true)};
+$('mine').onclick=async e=>{
+  const b=e.target.closest('[data-rm]');if(!b||b.disabled)return;
+  if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Are you sure?';setTimeout(()=>{if(!b.disabled){b.classList.remove('sure');b.textContent='Remove'}},4000);return}
+  b.disabled=true;b.textContent='Removing…';
+  const p=me.ph.find(x=>x.u===b.dataset.rm);
+  try{
+    const r=await fetch('/api/photo?'+new URLSearchParams({url:p.u,t:p.k}),{method:'DELETE'});if(!r.ok)throw 0;
+    me.ph=me.ph.filter(x=>x!==p);me.rm=[...(me.rm||[]),[p.u,p.k]].slice(-20);box.set('me',me);push();mine();say('Removed. Nobody saw anything.')
+  }catch{b.disabled=false;b.classList.remove('sure');b.textContent='Remove';say('It did not remove. Check your internet and try again.')}};
+mine();
+
+let off=false;$('ten').onclick=()=>{if((S?.end||MIDNIGHT)<now())off=true};
+setInterval(()=>{
+  const end=S?.end||MIDNIGHT,r=end-now(),t=$('ten');
+  $('clock').textContent=r>0?left(r):YEAR;
+  if(r>0)off=false;const on=!!me.n&&!off&&r<=10000&&(r>0||S?.party);
+  t.hidden=!on;t.classList.toggle('done',r<=0);
+  const txt=r>0?String(Math.ceil(r/1000)):YEAR+'<small>Happy New Year! Go hug someone.</small><small style="font:500 16px Rubik;margin-top:30px">Tap to go back</small>';
+  if(on&&t._t!==txt)t.innerHTML=t._t=txt;
+  if(S&&me.n&&!S.pl[me.id]&&Date.now()-sentAt>2500)push();
+},150);
+setInterval(push,10000);
+draw();
+}
+</script>
+</body>
+</html>

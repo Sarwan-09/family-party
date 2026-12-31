@@ -1,0 +1,10 @@
+import { createHash, timingSafeEqual } from 'node:crypto';
+const HOST = process.env.HOST_KEY || '';
+const derive = (s, n) => createHash('sha256').update(HOST + s).digest('hex').slice(0, n);
+export const JOIN = derive(':join', 8);
+export const REMOTE = derive(':remote', 10);
+const same = (a, b) => { a = Buffer.from(String(a || '')); b = Buffer.from(b); return a.length === b.length && timingSafeEqual(a, b); };
+export const photoKey = url => derive(':del:' + url, 20);
+export const isOwner = (url, t) => !!HOST && !!url && same(t, photoKey(url));
+export const isHost = k => !!HOST && same(k, HOST);
+export const isGuest = k => !!HOST && same(k, JOIN);
