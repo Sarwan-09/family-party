@@ -113,7 +113,8 @@ button.go,[aria-pressed=true]{background:var(--coral);color:var(--ink);font-weig
 .side .ppl,.turns .ppl{margin:0;max-height:none}.ppl .no{background:var(--deep);color:var(--blush)}
 .blank{letter-spacing:.32em;font-size:7.4cqmin}
 .turns{display:grid;align-content:center;justify-items:center;text-align:center;gap:3.4cqh}.turns p{margin:0;font-size:5.4cqmin}.turns .sub{font-size:4.2cqmin}.turns .ppl{justify-content:center}.turns .ppl span{font-size:5.4cqmin}.turns .bars{width:76cqw}
-.caps{display:grid;gap:1.3cqh;align-content:center;font-size:4.6cqmin}.caps.two{grid-template-columns:1fr 1fr;font-size:3.3cqmin}
+.caps{display:grid;gap:1.3cqh;align-content:center;font-size:4.6cqmin}.caps.two{grid-template-columns:1fr 1fr;font-size:3.1cqmin}.caps.long{font-size:3.4cqmin}.caps.long .best{font-size:1.15em}
+.round .turns .ppl.many span{font-size:3.7cqmin}.home .ppl.many{gap:.8cqmin}.home .ppl.many span{font-size:2.5cqmin}
 .caps div{background:var(--deep);border-radius:1.6cqmin;padding:1.3cqmin 2.4cqmin;overflow-wrap:anywhere}.caps .best{background:var(--sky);color:var(--ink);font-size:1.25em}.caps small{display:block;font:500 .72em/1.4 var(--text)}
 .lead{background:#14213d;color:#ffd166}.lead .time{background:#0b1428}.lead .bars div{grid-template-columns:24cqw minmax(0,1fr) 27cqw;font-size:min(5.2cqmin,7.4cqh)}.lead .sum{font-size:3.8cqmin}.lead .clk,.lead .clk.long{font-size:8cqmin}
 @container (max-aspect-ratio:1/1){.slide,.slide.flip,.ask{grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;text-align:center;gap:6cqmin}.slide.flip .pic{order:0}.pic img{max-width:80cqw;max-height:46cqh}.pic img.wide{width:80cqw}.home{grid-template:auto auto auto/minmax(0,1fr);align-content:center;text-align:center}.home>.qr{width:50cqw}.games{grid-template-columns:repeat(3,minmax(0,1fr))}.games button{font-size:4cqw}.ppl{justify-content:center}}
@@ -282,7 +283,7 @@ function lead(id){
 function setup(r){
   if(r.kind==='imp'){
     const who=shuffle(online()).slice(0,20),imp=who.find(id=>!wasImp.includes(id))||who[0],w=shuffle(who);wasImp.push(imp);
-    return{st:'talk',who:w,imp,q:r.word[0],word:r.word[1],ku:r.word[2]||'',dur:Math.min(150000,Math.max(45000,w.length*15000))}}
+    return{st:'talk',who:w,imp,q:r.word[0],word:r.word[1],ku:r.word[2]||'',dur:Math.min(240000,Math.max(45000,w.length*15000))}}
   if(r.kind==='draw'){art={r:'',all:[],v:art.v+1};return{artist:r.artist,word:r.word[0],ku:(r.word[1]||'').split('/')[0],right:[],wr:[],tried:{}}}
   if(r.kind==='cap')return{st:'write',photo:r.photo};
   return{}}
@@ -323,7 +324,7 @@ function score(g,A,pts,res){
     for(const[id,a]of A)pts[id]=Math.round(500+500*(1-a.ms/g.dur));
     pts[g.artist]=g.right.length?Math.round(400+600*Math.min(1,g.right.length/Math.max(1,voters().length))):0}
   if(g.kind==='cap'){
-    const l=(g.caps||[]).map((x,i)=>({...x,v:c[i]||0})).sort((a,b)=>b.v-a.v);res.list=l.slice(0,5);
+    const l=(g.caps||[]).map((x,i)=>({...x,v:c[i]||0})).sort((a,b)=>b.v-a.v);res.list=l.slice(0,4);
     for(const[id]of A)pts[id]=100;
     for(const x of l)pts[x.id]=(pts[x.id]||0)+300*x.v+(x.v===l[0].v&&(x.v||l.length===1)?400:0);
     const p=P.find(y=>y.u===g.photo);if(p&&l[0]&&(l[0].v||l.length===1)){p.win=l[0].t;p.wb=S.pl[l[0].id]?.n||''}}}
@@ -341,7 +342,7 @@ function ink(c){
     for(let i=3;i+1<s.length;i+=2)x.lineTo(s[i]*w/1000,s[i+1]*w/1000);
     if(s.length<5)x.lineTo(s[1]*w/1000+.1,s[2]*w/1000);x.stroke()}}
 
-const chips=(l,f)=>`<div class="ppl">${l.map((id,i)=>`<span dir="auto" style="--c:${hue(id)}">${f?f(id,i):nm(id)}</span>`).join('')}</div>`;
+const chips=(l,f)=>`<div class="ppl${l.length>12?' many':''}">${l.map((id,i)=>`<span dir="auto" style="--c:${hue(id)}">${f?f(id,i):nm(id)}</span>`).join('')}</div>`;
 function fun(g,k,foot){
   const done=g.ph==='reveal',R=g.res;
   if(g.kind==='imp'){
@@ -349,9 +350,9 @@ function fun(g,k,foot){
     if(g.st==='vote')return[k,()=>`<div class="v round"><h3>Who is the imposter?</h3><div class="turns">${chips(g.who)}<p class="sub">Vote on your phone. Trust nobody, especially the quiet ones.</p></div>${foot}</div>`];
     return[k,()=>`<div class="v round"><h3>Your secret word is on your phone</h3><div class="turns"><p>It is about: ${esc(g.q)}</p>${chips(g.who,(id,i)=>i+1+'. '+nm(id))}<p class="sub">Say one clue each, in this order. One of you has no idea what the word is.</p></div>${foot}</div>`]}
   if(g.kind==='draw')return[k+g.right.length+JSON.stringify(g.wr),()=>`<div class="v round tight"><h3 dir="auto">${done?`It was: ${esc(g.word)}`:`${nm(g.artist)} is drawing`}</h3><div class="easel"><canvas class="pad"></canvas><div class="side">${done?`<p>${g.right.length?'These geniuses got it':'Nobody got it. Blame the artist.'}</p>`:`<div class="blank">${esc(g.word).replace(/\p{L}/gu,'_')}</div>`}${g.right.length?chips(g.right,done?0:id=>nm(id)+' got it'):''}${!done&&g.wr.length?`<div class="ppl">${g.wr.map(([id,t])=>`<span class="no" dir="auto">${nm(id)}: ${esc(t)}</span>`).join('')}</div>`:''}${done?'':'<p class="sub">Guess on your phone, in any language you like.</p>'}</div></div>${foot}</div>`];
-  const pic=`<img src="${esc(g.photo)}" alt="Family photo">`,box=(l,f)=>`<div class="caps ${l.length>6?'two':''}">${l.map(f).join('')}</div>`;
+  const pic=`<img src="${esc(g.photo)}" alt="Family photo">`,box=(l,f)=>`<div class="caps ${l.length>5?'two':l.map(x=>x.t).join('').length>150?'long':''}">${l.map(f).join('')}</div>`;
   if(done){const l=R.list,b=l[0]&&(l[0].v||l.length===1);return[k,()=>`<div class="v round tight"><h3 dir="auto">${b?nm(l[0].id)+' wins the caption':l.length?'No votes. Everyone is too shy.':'Nobody wrote anything. The photo wins.'}</h3><div class="easel">${pic}<div class="side">${box(l,(x,i)=>`<div dir="auto" class="${b&&!i?'best':''}">${esc(x.t)}<small>${nm(x.id)}, ${x.v}${x.v===1?' vote':' votes'}</small></div>`)}</div></div>${foot}</div>`]}
-  if(g.st==='vote')return[k,()=>`<div class="v round tight"><h3>Vote for the funniest</h3><div class="easel">${pic}<div class="side">${box(g.caps,x=>`<div dir="auto">${esc(x.t)}</div>`)}</div></div>${foot}</div>`];
+  if(g.st==='vote')return[k,()=>`<div class="v round tight"><h3>Vote for the funniest</h3><div class="easel">${pic}<div class="side">${g.caps.length>8?`<p>${g.caps.length} captions are in.</p><p class="sub">Read them on your phone and vote for your favourite.</p>`:box(g.caps,x=>`<div dir="auto">${esc(x.t)}</div>`)}</div></div>${foot}</div>`];
   return[k,()=>`<div class="v round tight"><h3>What is really going on here?</h3><div class="easel">${pic}<div class="side"><p>Write the funniest caption on your phone.</p><p class="sub">Nobody sees who wrote what until the votes are in.</p></div></div>${foot}</div>`]}
 
 function view(){
@@ -368,7 +369,7 @@ function view(){
     if(s.dare)return['dare'+s.id,()=>`<div class="v dare" style="${st}"><div class="sub">Family dare</div><p>${esc(s.dare)}</p><div class="clk"></div>${corner()}</div>`];
     const z=s.l.length>100?'sm':s.l.length>58?'md':'';
     return['ph'+s.id,()=>`<div class="v slide ${s.i%2?'flip':''}" style="${st}"><div class="pic">${img(s.u)}<div class="badge">${esc(s.b)}</div></div><div class="say"><div><div class="clk"></div><div class="sub">until ${YEAR}</div></div>${s.neu?`<div class="new" dir="auto">New from ${esc(s.by)}</div>`:''}<q dir="auto" class="${z}">${esc(s.l)}</q>${s.by&&!s.neu?`<div class="sub" dir="auto">Sent by ${esc(s.by)}</div>`:''}${s.cb?`<div class="sub" dir="auto">Caption by ${esc(s.cb)}</div>`:''}</div>${corner()}</div>`]}
-  if(!g){const on=online().sort((a,b)=>(S.pl[b].w||0)-(S.pl[a].w||0));return['home'+on.map(k=>S.pl[k].n+S.pl[k].w).join()+join+flash,()=>`<div class="v home"><div class="qr">${join?qr(joinUrl()):''}</div><div><h3>Scan to play</h3><p class="sub" style="margin:0">${flash||(on.length?on.length+(on.length>1?' players are in. Pick a game.':' player is in. Lonely, but brave.'):'Point your phone camera at the code. No app needed.')}</p><div class="ppl">${on.map(k=>`<span dir="auto" style="--c:${hue(k)}">${nm(k)}${S.pl[k].w?` · ${wins(S.pl[k].w)}`:''}</span>`).join('')}</div></div><div class="games">${Object.entries(GAMES).map(([k,v])=>`<button data-game="${k}" ${boss?'':'disabled'}>${v[0]}</button>`).join('')}<button data-lead ${boss?'':'disabled'}>Leaderboard</button></div></div>`]}
+  if(!g){const on=online().sort((a,b)=>(S.pl[b].w||0)-(S.pl[a].w||0));return['home'+on.map(k=>S.pl[k].n+S.pl[k].w).join()+join+flash,()=>`<div class="v home"><div class="qr">${join?qr(joinUrl()):''}</div><div><h3>Scan to play</h3><p class="sub" style="margin:0">${flash||(on.length?on.length+(on.length>1?' players are in. Pick a game.':' player is in. Lonely, but brave.'):'Point your phone camera at the code. No app needed.')}</p><div class="ppl${on.length>12?' many':''}">${on.map(k=>`<span dir="auto" style="--c:${hue(k)}">${nm(k)}${S.pl[k].w?` · ${wins(S.pl[k].w)}`:''}</span>`).join('')}</div></div><div class="games">${Object.entries(GAMES).map(([k,v])=>`<button data-game="${k}" ${boss?'':'disabled'}>${v[0]}</button>`).join('')}<button data-lead ${boss?'':'disabled'}>Leaderboard</button></div></div>`]}
   const n=['intro','end'].includes(g.ph)?'':`<div class="sum"><span>${g.i+1} of ${g.n}</span><div class="time"><i></i></div><span data-cnt></span></div>`,k=g.id+g.ph;
   if(g.ph==='intro'){const L=LOOKS[(g.i+1)%HUE];return[k,()=>`<div class="v show" style="--bg:${L[0]};--fg:${L[1]}"><h3>${esc(g.title)}</h3><p>${esc(g.how)}</p></div>`]}
   if(g.ph==='end'){const t=g.res.top,o=[t[1],t[0],t[2]].filter(Boolean);return[k,()=>`<div class="v round"><h3><span>${t[0]?nm(t[0].id)+' wins it all':'Nobody scored. Impressive.'}${t[0]?`<small>${wins(S.pl[t[0].id]?.w||1)} tonight</small>`:''}</span></h3><div class="pod">${o.map(x=>{const p=t.indexOf(x);return`<div><span dir="auto">${nm(x.id)}</span><br>${x.s}<i style="--c:${hue(x.id)};--h:${[40,28,19][p]}cqh">${p+1}</i></div>`}).join('')}</div><div class="sum" style="justify-content:center">${t.slice(3).map((x,i)=>`${i+4}. ${nm(x.id)} ${x.s}`).join('&emsp;')}</div></div>`]}
